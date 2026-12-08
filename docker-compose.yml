@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: devdb_mariadb
+    restart: unless-stopped
+    command: --max-allowed-packet=67108864
+    environment:
+      MARIADB_ROOT_PASSWORD: devdb_root_2026
+      MARIADB_DATABASE: devdb
+      MARIADB_USER: devdb_user
+      MARIADB_PASSWORD: devdb_pass_2026
+    ports:
+      - '3307:3306'
+    volumes:
+      - devdb_mariadb_data:/var/lib/mysql
+      - ./database/mariadb-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: devdb_phpmyadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: devdb_user
+      PMA_PASSWORD: devdb_pass_2026
+    ports:
+      - '8080:80'
+
+volumes:
+  devdb_mariadb_data:

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 100" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Gradiente de la cubierta superior (Consola oro/bronce) -->
+    <linearGradient id="srvTop" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1b1208"/>
+      <stop offset="100%" stop-color="#36210c"/>
+    </linearGradient>
+
+    <!-- Gradiente de las caras izquierdas -->
+    <linearGradient id="srvLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f150a"/>
+      <stop offset="100%" stop-color="#0f0904"/>
+    </linearGradient>
+
+    <!-- Gradiente de las caras derechas -->
+    <linearGradient id="srvRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a1b0d"/>
+      <stop offset="100%" stop-color="#140c05"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ================= ISOTIPO: SERVIDOR DE 3 PISOS ================= -->
+  <g transform="translate(14, 2)">
+
+    <!-- SOMBRA BASE INFERIOR -->
+    <polygon points="50,96 86,78 50,68 14,78" fill="#fbbf24" opacity="0.14" />
+
+    <!-- ================= PISO 3: BASE DEL SERVIDOR ================= -->
+    <polygon points="16,61 50,78 50,90 16,73" fill="url(#srvLeft)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="50,78 84,61 84,73 50,90" fill="url(#srvRight)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <line x1="24" y1="69" x2="42" y2="78" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="45" cy="84" r="1.5" fill="#fbbf24"/>
+
+    <!-- LUZ NEÓN ÁMBAR ENTRE PISO 2 Y PISO 3 -->
+    <polyline points="16,59 50,76 84,59" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+    <polyline points="16,59 50,76 84,59" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- ================= PISO 2: MÓDULO INTERMEDIO ================= -->
+    <polygon points="16,45 50,62 50,74 16,57" fill="url(#srvLeft)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="50,62 84,45 84,57 50,74" fill="url(#srvRight)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <line x1="24" y1="53" x2="42" y2="62" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="45" cy="68" r="1.5" fill="#fbbf24"/>
+
+    <!-- LUZ NEÓN ÁMBAR ENTRE PISO 1 Y PISO 2 -->
+    <polyline points="16,43 50,60 84,43" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+    <polyline points="16,43 50,60 84,43" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- ================= PISO 1: UNIDAD SUPERIOR ================= -->
+    <polygon points="16,29 50,46 50,58 16,41" fill="url(#srvLeft)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="50,46 84,29 84,41 50,58" fill="url(#srvRight)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+    <line x1="24" y1="37" x2="42" y2="46" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="45" cy="52" r="1.5" fill="#fbbf24"/>
+
+    <!-- TAPA SUPERIOR -->
+    <polygon points="50,12 84,29 50,46 16,29" fill="url(#srvTop)" stroke="#78350f" stroke-width="1.2" stroke-linejoin="round"/>
+
+    <!-- ================= PROMPT DE TERMINAL ================= -->
+    <path d="M 38 23 L 50 29 L 40 33" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.34"/>
+    <path d="M 38 23 L 50 29 L 40 33" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <line x1="55" y1="32" x2="63" y2="28" stroke="#fde68a" stroke-width="4.5" stroke-linecap="round" opacity="0.32"/>
+    <line x1="55" y1="32" x2="63" y2="28" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- ================= WORDMARK (DevDB) ================= -->
+  <g transform="translate(110, 58)">
+    <text x="0" y="0"
+          font-family="system-ui, -apple-system, 'Inter', sans-serif"
+          font-size="36"
+          font-weight="900"
+          letter-spacing="-1.5"
+          fill="#FEF3C7">Dev</text>
+
+    <text x="72" y="0"
+          font-family="'JetBrains Mono', 'Fira Code', monospace"
+          font-size="36"
+          font-weight="900"
+          letter-spacing="-0.5"
+          fill="#FBBF24">DB</text>
+
+    <!-- Indicador de servidor activo -->
+    <circle cx="132" cy="-24" r="3.5" fill="#F59E0B"/>
+
+    <!-- Subtítulo -->
+    <text x="2" y="18"
+          font-family="'JetBrains Mono', monospace"
+          font-size="9"
+          font-weight="700"
+          letter-spacing="3"
+          fill="#FDE68A"
+          opacity="0.72">SERVER CLUSTER</text>
+  </g>
+</svg>
