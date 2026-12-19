@@ -10,6 +10,10 @@ const conflictCodes = new Set([
   'ER_ROW_IS_REFERENCED_2',
   'ER_CONSTRAINT_FAILED',
   'ER_SIGNAL_EXCEPTION',
+  '23503',
+  '23514',
+  '22P02',
+  'P0001',
 ])
 
 async function route(request: NextRequest, context: Context) {
@@ -56,7 +60,7 @@ async function route(request: NextRequest, context: Context) {
     return response
   } catch (error: unknown) {
     const e = error as { status?: number; code?: string; errno?: number; message?: string }
-    const isDuplicate = e.code === 'ER_DUP_ENTRY' || e.errno === 1062
+    const isDuplicate = e.code === 'ER_DUP_ENTRY' || e.code === '23505' || e.errno === 1062
     const isConstraint =
       (e.code && conflictCodes.has(e.code)) || (e.errno && conflictErrnos.has(e.errno))
     const status = e.status || (isDuplicate ? 409 : isConstraint ? 400 : 500)
@@ -66,7 +70,7 @@ async function route(request: NextRequest, context: Context) {
         ? 'This record already exists.'
         : isConstraint
           ? 'This operation conflicts with related records.'
-          : 'The MariaDB database is unavailable. Make sure Docker is running (docker compose up -d), then try again.'
+          : 'The database is currently unavailable. Please try again in a moment.'
     if (status === 500) console.error('DevDB request failed:', e.code || e.errno || e.message)
     return NextResponse.json({ error: message }, { status })
   }
